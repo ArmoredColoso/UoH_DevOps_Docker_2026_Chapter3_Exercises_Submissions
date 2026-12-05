@@ -1,0 +1,10 @@
+services:
+  backend:
+    image: armoredcoloso/backend
+    ports:
+      - 8080:8080
+
+  frontend:
+    image: armoredcoloso/frontend
+    ports:
+      - 5001:5001
