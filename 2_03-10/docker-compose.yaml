@@ -23,9 +23,4 @@ services:
     environment:
       POSTGRES_PASSWORD: example
     volumes:
-      - type: bind
-        source: ./database
-        target: /var/lib/postgresql
-
-volumes:
-  database:
+      - ./database:/var/lib/postgresql
