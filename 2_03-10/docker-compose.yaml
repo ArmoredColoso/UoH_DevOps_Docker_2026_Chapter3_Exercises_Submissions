@@ -22,3 +22,10 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: example
+    volumes:
+      - type: bind
+        source: ./database
+        target: /var/lib/postgresql
+
+volumes:
+  database:
