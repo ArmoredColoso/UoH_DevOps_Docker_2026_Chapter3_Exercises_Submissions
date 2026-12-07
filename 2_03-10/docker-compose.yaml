@@ -14,8 +14,6 @@ services:
 
   backend:
     image: armoredcoloso/backend
-    ports:
-      - 8080:8080
     restart: unless-stopped
     environment:
       - REDIS_HOST=redis
@@ -25,8 +23,6 @@ services:
 
   frontend:
     image: armoredcoloso/frontend:nginx
-    ports:
-      - 5001:5001
     environment:
       REACT_APP_BACKEND_URL: http://localhost:8000/api
   redis:
