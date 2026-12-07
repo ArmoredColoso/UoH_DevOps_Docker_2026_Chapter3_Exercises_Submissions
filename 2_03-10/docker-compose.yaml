@@ -24,10 +24,11 @@ services:
       - REQUEST_ORIGIN=http://localhost:8000
 
   frontend:
-    image: armoredcoloso/frontend
+    image: armoredcoloso/frontend:nginx
     ports:
       - 5001:5001
-
+    environment:
+      REACT_APP_BACKEND_URL: http://localhost:8000/api
   redis:
     image: redis:alpine3.22
 
