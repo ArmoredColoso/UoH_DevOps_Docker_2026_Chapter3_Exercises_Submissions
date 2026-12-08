@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Configure UTF-8 character encoding -->
+    <meta charset="UTF-8">
+    <!-- Omit Referer header so external media hosts allow direct video embedding -->
+    <meta name="referrer" content="no-referrer">
+    <!-- Browser tab title -->
+    <title>Thumbnail Gallery</title>
+
+    <!-- Stylesheet: defines page theme and responsive thumbnail grid layout -->
+    <style>
+        /* Base page layout and dark theme colors */
+        body {
+            font-family: sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 { 
+            text-align: center;
+        }
+
+        /* Responsive multi-column grid container */
+        .grid {
+            display: grid;
+            /* Fixed 3-column grid layout (3 videos per row) */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        /* Individual media card container */
+        .card {
+            background: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Thumbnail video sizing and cropping */
+        .card video {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+
+        /* Card metadata container */
+        .card-info { 
+            padding: 12px; 
+        }
+
+        /* Category badge styling */
+        .badge {
+            background: #ff9000;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Videos Web App</h1>
+
+    <!-- Target container populated dynamically with media cards -->
+    <div class="grid" id="gallery"></div>
+
+    <!-- Client-side script: fetches media metadata from the backend API and renders the grid -->
+    <script>
+        // Request media items from the backend API (routed via Nginx reverse proxy)
+        fetch('/api/media')
+            // Parse the HTTP response body as JSON
+            .then(response => response.json())
+            // Iterate over the returned items and render a card for each entry
+            .then(items => {
+                const gallery = document.getElementById('gallery');
+
+                // Render autoplaying, muted, looping video elements for seamless preview playback
+                items.forEach(item => {
+                    gallery.innerHTML += `
+                        <div class="card">
+                            <video src="${item.mediaUrl}" autoplay loop muted playsinline></video>
+                            <div class="card-info">
+                                <span class="badge">${item.category}</span>
+                                <h3>${item.title}</h3>
+                            </div>
+                        </div>
+                    `;
+                });
+            })
+            // Log network or parsing errors to the browser developer console
+            .catch(err => console.error('Error loading media:', err));
+    </script>
+</body>
+</html>
